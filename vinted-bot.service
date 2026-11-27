@@ -1,0 +1,14 @@
+[Unit]
+Description=Vinted PS Deal Hunter Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/vinted-ps-bot
+ExecStart=/usr/bin/python3 -u bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  vinted-bot:
+    build: .
+    container_name: vinted-ps-bot
+    restart: unless-stopped
+    volumes:
+      # Zachowanie bazy SQLite i konfiguracji na dysku gospodarza
+      - ./seen_items.db:/app/seen_items.db
+      - ./config.yaml:/app/config.yaml
+    environment:
+      - PYTHONUNBUFFERED=1
