@@ -1,0 +1,326 @@
+# ==============================================================
+# KONFIGURACJA BOTA VINTED PS4 / PS5 - SYSTEM PRO
+# ==============================================================
+# 🎮 DOBRA OKAZJA  -> min. 35-45% taniej niż najtańszy sklep na Ceneo
+# 🚨 MEGA STEAL    -> 60-75% taniej niż Ceneo (kradzież w biały dzień)
+# ⚡ DIRECT BUY    -> bezpośredni link pomijający stronę ogłoszenia
+# 📦 BUNDLES       -> polowanie na pakiety/zestawy gier za bezcen
+# ==============================================================
+
+# 1. URL Webhooków na Twoim serwerze Discord
+# Kanał 1: Szczegółowe powiadomienia o każdej ofercie z fotkami i oceną sprzedawcy
+discord_webhook_url: "https://discord.com/api/webhooks/YOUR_PRIMARY_WEBHOOK_ID/YOUR_PRIMARY_WEBHOOK_TOKEN"
+
+# Kanał 2: Tablica / ranking okazji na żywo (jeden stale aktualizowany ranking w czasie rzeczywistym)
+discord_leaderboard_webhook_url: "https://discord.com/api/webhooks/YOUR_LEADERBOARD_ID/YOUR_LEADERBOARD_TOKEN"
+
+# 2. Ustawienia skanowania (w sekundach)
+check_interval_seconds: 40
+request_delay_seconds: 2.0
+
+# 3. Ustawienia powiadomień PRO
+notifications:
+  ping_everyone_on_steal: true    # Głośny push na telefonie (@everyone) dla MEGA STEAL
+  send_daily_heartbeat: true      # Codzienny raport o 9:00 rano, że bot działa na malince
+
+# 4. Ustawienia przesyłki (krajowa vs zagranica)
+shipping:
+  domestic_min: 6.49        # Polska (Orlen / DPD)
+  domestic_max: 9.99        # Polska (Paczkomat InPost)
+  international_min: 15.00  # Zagranica (Litwa, Szwecja, Rumunia itp.)
+  international_max: 22.00
+  poland_only: false
+
+# 5. Globalne słowa wykluczające (oferty z tymi słowami są odrzucane)
+global_exclude_keywords:
+  - "steelbook bez płyty"
+  - "sama płyta"
+  - "samo pudełko"
+  - "puste pudełko"
+  - "tylko pudełko"
+  - "kod"
+  - "konto"
+  - "profil"
+  - "uszkodzon"
+  - "plakat"
+  - "poster"
+  - "figurka"
+  - "nakładk"
+  - "pluszak"
+  - "maskotka"
+  - "brelok"
+  - "smycz"
+  - "przypinka"
+  - "t-shirt"
+  - "tshirt"
+  - "koszulk"
+  - "bluz"
+  - "ubran"
+  - "czapk"
+  - "stojak"
+  - "podstawk"
+  - "uchwyt"
+  - "no game"
+  - "soundtrack"
+
+# 6. Lista poszukiwanych gier z cenami bazowanymi na CENEO i VINTED
+targets:
+  # ==========================================
+  # 📦 PAKIETY I ZESTAWY GIER (Górnicze złoto Vinted)
+  # ==========================================
+  - name: "Pakiet / Zestaw gier (PS5)"
+    query: "Zestaw gier PS5"
+    max_price: 120.0
+    steal_price: 65.0
+    min_price: 35.0
+    is_bundle: true
+
+  - name: "Pakiet / Zestaw gier (PS4)"
+    query: "Zestaw gier PS4"
+    max_price: 80.0
+    steal_price: 45.0
+    min_price: 25.0
+    is_bundle: true
+
+  # ==========================================
+  # 🔥 HITY PS5
+  # ==========================================
+  - name: "Marvel's Spider-Man 2 (PS5)"
+    query: "Spider Man 2 PS5"
+    max_price: 75.0
+    steal_price: 45.0
+    min_price: 25.0
+
+  - name: "Star Wars Jedi: Survivor (PS5)"
+    query: "Jedi Survivor PS5"
+    max_price: 45.0
+    steal_price: 25.0
+    min_price: 15.0
+
+  - name: "God of War Ragnarok (PS5)"
+    query: "God of War Ragnarok PS5"
+    max_price: 55.0
+    steal_price: 35.0
+    min_price: 20.0
+
+  - name: "The Last of Us Part 1 Remake (PS5)"
+    query: "The Last of Us Part 1 PS5"
+    max_price: 65.0
+    steal_price: 40.0
+    min_price: 25.0
+
+  - name: "Astro Bot (PS5)"
+    query: "Astro Bot PS5"
+    max_price: 75.0
+    steal_price: 45.0
+    min_price: 25.0
+
+  - name: "Silent Hill 2 Remake (PS5)"
+    query: "Silent Hill 2 PS5"
+    max_price: 90.0
+    steal_price: 55.0
+    min_price: 30.0
+
+  - name: "Black Myth: Wukong (PS5)"
+    query: "Black Myth Wukong PS5"
+    max_price: 110.0
+    steal_price: 70.0
+    min_price: 35.0
+
+  - name: "Stellar Blade (PS5)"
+    query: "Stellar Blade PS5"
+    max_price: 85.0
+    steal_price: 50.0
+    min_price: 25.0
+
+  - name: "Final Fantasy VII Rebirth (PS5)"
+    query: "Final Fantasy VII Rebirth PS5"
+    max_price: 85.0
+    steal_price: 50.0
+    min_price: 25.0
+
+  - name: "Cyberpunk 2077 Ultimate Edition (PS5)"
+    query: "Cyberpunk 2077 Ultimate PS5"
+    max_price: 75.0
+    steal_price: 45.0
+    min_price: 25.0
+
+  - name: "Horizon Forbidden West (PS5)"
+    query: "Horizon Forbidden West PS5"
+    max_price: 45.0
+    steal_price: 25.0
+    min_price: 15.0
+
+  - name: "Gran Turismo 7 (PS5)"
+    query: "Gran Turismo 7 PS5"
+    max_price: 60.0
+    steal_price: 35.0
+    min_price: 20.0
+
+  - name: "Tekken 8 (PS5)"
+    query: "Tekken 8 PS5"
+    max_price: 75.0
+    steal_price: 45.0
+    min_price: 25.0
+
+  - name: "Dragon's Dogma 2 (PS5)"
+    query: "Dragons Dogma 2 PS5"
+    max_price: 75.0
+    steal_price: 45.0
+    min_price: 25.0
+
+  - name: "Spider-Man: Miles Morales (PS5)"
+    query: "Miles Morales PS5"
+    max_price: 40.0
+    steal_price: 25.0
+    min_price: 15.0
+
+  - name: "Ratchet & Clank: Rift Apart (PS5)"
+    query: "Ratchet Clank Rift Apart PS5"
+    max_price: 50.0
+    steal_price: 30.0
+    min_price: 15.0
+
+  - name: "Dead Space Remake (PS5)"
+    query: "Dead Space PS5"
+    max_price: 50.0
+    steal_price: 30.0
+    min_price: 15.0
+
+  - name: "Resident Evil 4 Remake (PS5)"
+    query: "Resident Evil 4 PS5"
+    max_price: 55.0
+    steal_price: 35.0
+    min_price: 20.0
+
+  - name: "Returnal (PS5)"
+    query: "Returnal PS5"
+    max_price: 45.0
+    steal_price: 25.0
+    min_price: 15.0
+
+  - name: "Death Stranding Director's Cut (PS5)"
+    query: "Death Stranding PS5"
+    max_price: 40.0
+    steal_price: 25.0
+    min_price: 15.0
+
+  - name: "Lies of P (PS5)"
+    query: "Lies of P PS5"
+    max_price: 60.0
+    steal_price: 35.0
+    min_price: 20.0
+
+  - name: "Diablo 4 (PS5)"
+    query: "Diablo 4 PS5"
+    max_price: 50.0
+    steal_price: 30.0
+    min_price: 15.0
+
+  - name: "GTA V (PS5)"
+    query: "GTA 5 PS5"
+    max_price: 40.0
+    steal_price: 25.0
+    min_price: 15.0
+
+  # ==========================================
+  # 🗡️ PEREŁKI FROMSOFTWARE
+  # ==========================================
+  - name: "Elden Ring (PS5)"
+    query: "Elden Ring PS5"
+    max_price: 50.0
+    steal_price: 30.0
+    min_price: 15.0
+
+  - name: "Demon's Souls (PS5)"
+    query: "Demons Souls PS5"
+    max_price: 45.0
+    steal_price: 25.0
+    min_price: 15.0
+
+  - name: "Sekiro: Shadows Die Twice (PS4)"
+    query: "Sekiro PS4"
+    max_price: 55.0
+    steal_price: 35.0
+    min_price: 15.0
+
+  - name: "Dark Souls Trilogy (PS4)"
+    query: "Dark Souls Trilogy PS4"
+    max_price: 75.0
+    steal_price: 45.0
+    min_price: 25.0
+
+  - name: "Bloodborne (PS4)"
+    query: "Bloodborne PS4"
+    max_price: 24.0
+    steal_price: 14.0
+    min_price: 7.0
+
+  # ==========================================
+  # 🤠 WIELKIE HITY PS4
+  # ==========================================
+  - name: "Red Dead Redemption 2 (PS4)"
+    query: "Red Dead Redemption 2 PS4"
+    max_price: 38.0
+    steal_price: 22.0
+    min_price: 10.0
+
+  - name: "Wiedźmin 3 Dziki Gon GOTY (PS4)"
+    query: "Wiedźmin 3 Gra Roku PS4"
+    max_price: 38.0
+    steal_price: 22.0
+    min_price: 10.0
+
+  - name: "Ghost of Tsushima (PS4/PS5)"
+    query: "Ghost of Tsushima PS4"
+    max_price: 42.0
+    steal_price: 25.0
+    min_price: 15.0
+
+  - name: "The Last of Us Part 2 (PS4)"
+    query: "The Last of Us Part 2 PS4"
+    max_price: 32.0
+    steal_price: 18.0
+    min_price: 10.0
+
+  - name: "Minecraft (PS4)"
+    query: "Minecraft PS4"
+    max_price: 42.0
+    steal_price: 25.0
+    min_price: 10.0
+
+  - name: "Crash Bandicoot N. Sane Trilogy (PS4)"
+    query: "Crash Bandicoot N Sane Trilogy PS4"
+    max_price: 40.0
+    steal_price: 22.0
+    min_price: 10.0
+
+  - name: "Crash Bandicoot 4: It's About Time (PS4)"
+    query: "Crash Bandicoot 4 PS4"
+    max_price: 50.0
+    steal_price: 28.0
+    min_price: 15.0
+
+  - name: "GTA V (PS4)"
+    query: "GTA 5 PS4"
+    max_price: 28.0
+    steal_price: 16.0
+    min_price: 8.0
+
+  - name: "God of War 2018 (PS4)"
+    query: "God of War PS4"
+    max_price: 22.0
+    steal_price: 12.0
+    min_price: 6.0
+
+  - name: "Uncharted: Kolekcja Nathana Drake'a (PS4)"
+    query: "Uncharted Kolekcja PS4"
+    max_price: 24.0
+    steal_price: 14.0
+    min_price: 8.0
+
+  - name: "Detroit: Become Human (PS4)"
+    query: "Detroit Become Human PS4"
+    max_price: 24.0
+    steal_price: 14.0
+    min_price: 8.0
